@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Encanto</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-logo">
+        <img src="./assets/image/logo.jpeg" alt="Logo de Dulce Encanto" class="logo">
+      </div>
+      <h1>Dulce Encanto</h1>
+      <p>Hecho con amor para endulzar tus mejores momentos</p>
+    </div>
+    <div class="form-container">
+      <!-- MENÚ PRINCIPAL -->
+      <div class="main-menu">
+        <div class="menu-option" data-product="pasteles">
+          <span class="menu-icon">🎂</span>
+          <strong>Pasteles</strong>
+          <p style="margin-top: 8px; font-size: 0.9rem;">Pasteles personalizados<br>a tu gusto</p>
+        </div>
+        <div class="menu-option" data-product="tortas-frias">
+          <span class="menu-icon">🍰</span>
+          <strong>Tortas Frías</strong>
+          <p style="margin-top: 8px; font-size: 0.9rem;">Deliciosas tortas<br>refrigeradas</p>
+        </div>
+        <div class="menu-option" data-product="cupcakes">
+          <span class="menu-icon">🧁</span>
+          <strong>CupCakes</strong>
+          <p style="margin-top: 8px; font-size: 0.9rem;">Individuales y<br>personalizados</p>
+        </div>
+      </div>
+
+      <!-- CONTENIDO DEL FORMULARIO DE PASTELES -->
+      <div class="form-content" id="pasteles-content">
+        <div class="info-text">
+          Personaliza tu pastel y envía tu cotización directo a WhatsApp
+        </div>
+        <form id="cake-form">
+          <!-- TAMAÑOS CON TUS MEDIDAS Y PRECIOS -->
+          <div class="form-group">
+            <label>Tamaño del Pastel <span class="required">*</span></label>
+            <div class="size-options">
+              <div class="size-option" data-size="16cm" data-price="15000">
+                <span class="cake-icon">🎂</span>
+                <strong>16cm</strong><br>
+                8 a 10 porciones<br>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡15,000</span>
+              </div>
+              <div class="size-option" data-size="18cm" data-price="18000">
+                <span class="cake-icon">🎂</span>
+                <strong>18cm</strong><br>
+                15 porciones<br>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡18,000</span>
+              </div>
+              <div class="size-option" data-size="22cm" data-price="20000">
+                <span class="cake-icon">🎂</span>
+                <strong>22cm</strong><br>
+                24 porciones<br>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡20,000</span>
+              </div>
+              <div class="size-option" data-size="26cm" data-price="24000">
+                <span class="cake-icon">🎂</span>
+                <strong>26cm</strong><br>
+                30 porciones<br>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡24,000</span>
+              </div>
+            </div>
+          </div>
+          <!-- SABORES DE MASA -->
+          <div class="form-group">
+            <label for="masa">Sabor de la Masa</label>
+            <select id="masa" name="masa">
+              <option value="">Selecciona un sabor</option>
+              <option value="leche-condensada" data-price="0">Leche Condensada</option>
+              <option value="vainilla" data-price="0">Vainilla</option>
+              <option value="naranja" data-price="0">Naranja</option>
+              <option value="chocolate" data-price="0">Chocolate</option>
+              <option value="limon-amapola" data-price="0">Limón con Amapola</option>
+              <option value="marmoleado" data-price="1500">Marmoleado (Chocolate y Vainilla) (+₡1,500)</option>
+              <option value="red-velvet" data-price="2000">Red Velvet (+₡2,000)</option>
+            </select>
+          </div>
+          <!-- RELLENOS -->
+          <div class="form-group">
+            <label for="relleno">Relleno</label>
+            <select id="relleno" name="relleno">
+              <option value="">Selecciona un relleno</option>
+              <option value="dulce-leche" data-price="0">Dulce de Leche</option>
+              <option value="brigadeiro-blanco" data-price="0">Brigadeiro Blanco</option>
+              <option value="brigadeiro-coco" data-price="0">Brigadeiro de Coco</option>
+              <option value="brigadeiro-chocolate" data-price="0">Brigadeiro de Chocolate</option>
+              <option value="tres-leches" data-price="0">Brigadeiro Tres Leches</option>
+              <option value="tres-leches" data-price="0">Brigadeiro Maracuya</option>
+              <option value="tres-leches" data-price="0">Brigadeiro Fresa</option>
+              <option value="tres-leches" data-price="0">Crema pastelera</option>
+            </select>
+          </div>
+          <!-- TIPOS DE COBERTURA -->
+          <div class="form-group">
+            <label for="cobertura">Tipo de Cobertura</label>
+            <select id="cobertura" name="cobertura">
+              <option value="">Selecciona la cobertura</option>
+              <option value="merengue-italiano" data-price="0">Merengue Italiano</option>
+              <option value="merengue-italiano" data-price="0">Buttercream</option>
+              <option value="betun-helado" data-price="0">Betún Helado</option>
+              <option value="ganache-chocolate" data-price="4000">Ganache de Chocolate (+₡4,000)</option>
+            </select>
+          </div>
+          <!-- DECORACIONES Y EXTRAS -->
+          <div class="form-group">
+            <label>Decoraciones y Extras</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="topper-elaborado" name="decoracion" value="topper-elaborado" data-price="2500">
+                <label for="topper-elaborado">Topper Elaborado (+₡2,500)</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="topper-economico" name="decoracion" value="topper-economico" data-price="500">
+                <label for="topper-economico">Topper Económico (+₡500)</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="impresion-arroz" name="decoracion" value="impresion-arroz" data-price="1500">
+                <label for="impresion-arroz">Papel de Arroz (+₡1,500)</label>
+              </div>
+            </div>
+          </div>
+          <!-- FLORES DECORATIVAS -->
+          <div class="form-group">
+            <label>Flores Decorativas</label>
+            <div class="flores-section">
+              <div style="margin-bottom: 15px;">
+                <strong>🌸 Flores Naturales - ₡1000 c/u</strong>
+                <div class="flores-counter">
+                  <button type="button" class="counter-btn" onclick="changeFlower('naturales', -1)">-</button>
+                  <div class="counter-display" id="flores-naturales-count">0</div>
+                  <button type="button" class="counter-btn" onclick="changeFlower('naturales', 1)">+</button>
+                  <span>flores</span>
+                </div>
+              </div>
+              <div style="margin-bottom: 15px;">
+                <strong>🌺 Flores Artificiales - ₡200 c/u</strong>
+                <div class="flores-counter">
+                  <button type="button" class="counter-btn" onclick="changeFlower('artificiales', -1)">-</button>
+                  <div class="counter-display" id="flores-artificiales-count">0</div>
+                  <button type="button" class="counter-btn" onclick="changeFlower('artificiales', 1)">+</button>
+                  <span>flores</span>
+                </div>
+              </div>
+              <div>
+                <div class="flores-counter">
+              </div>
+            </div>
+          </div>
+          <!-- INFORMACIÓN DEL CLIENTE -->
+          <div class="form-group">
+            <label for="nombre">Tu Nombre <span class="required">*</span></label>
+            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label for="fecha-retiro">Fecha de Retiro <span class="required">*</span></label>
+            <input type="date" id="fecha-retiro" name="fecha-retiro" required>
+          </div>
+          <div class="form-group">
+            <label for="hora-retiro">Hora de Retiro <span class="required">*</span></label>
+            <select id="hora-retiro" name="hora-retiro" required>
+              <option value="">Selecciona la hora</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="20:00">8:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="comentarios">Detalles especiales del pastel, fecha y hora del retiro</label>
+            <textarea id="comentarios" name="comentarios" rows="4" placeholder="Describe el tema, colores preferidos, ocasión especial, o cualquier detalle que quieras agregar a tu pastel..."></textarea>
+          </div>
+          <div class="info-text">
+            <strong>📸 ¡No olvides!</strong> Enviar por WhatsApp una imagen de referencia del pastel que deseas, junto con cualquier información adicional que consideres importante.
+          </div>
+          <div class="total-section">
+            <div class="total-price">₡<span id="total-price">0</span></div>
+            <p>Precio Total de tu Pastel Personalizado</p>
+            <div class="price-breakdown">
+              <div id="price-details"></div>
+            </div>
+          </div>
+          <button type="button" class="btn" onclick="generarCotizacion()">
+            🎉 Ver Resumen de Cotización
+          </button>
+          <button type="button" class="btn whatsapp-btn" onclick="enviarWhatsApp()" id="whatsapp-btn" style="display: none;">
+            📱 Enviar Cotización por WhatsApp
+          </button>
+        </form>
+        <div id="summary" class="summary" style="display: none;">
+          <h3>📋 Resumen de tu Pedido Personalizado</h3>
+          <div id="summary-content"></div>
+        </div>
+      </div><!-- FIN DE pasteles-content -->
+    </div>
+    <!-- CONTENIDO DEL FORMULARIO DE TORTAS FRÍAS -->
+    <div class="form-content" id="tortas-frias-content">
+      <div class="info-text">
+        Personaliza tu torta fría y envía tu cotización directo a WhatsApp
+      </div>
+      <form id="tortas-frias-form">
+        <!-- TAMAÑOS DE TORTA FRÍA -->
+        <div class="form-group">
+          <label>Tamaño de la Torta Fría <span class="required">*</span></label>
+          <div class="size-options" id="tortas-frias-sizes">
+            <div class="size-option" data-size="16cm" data-price="15000">
+              <span class="cake-icon">🍰</span>
+              <strong>16cm</strong><br>
+              8 a 10 porciones<br>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡15,000</span>
+            </div>
+            <div class="size-option" data-size="18cm" data-price="18000">
+              <span class="cake-icon">🍰</span>
+              <strong>18cm</strong><br>
+              15 porciones<br>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡18,000</span>
+            </div>
+            <div class="size-option" data-size="22cm" data-price="20000">
+              <span class="cake-icon">🍰</span>
+              <strong>22cm</strong><br>
+              24 porciones<br>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡20,000</span>
+            </div>
+            <div class="size-option" data-size="26cm" data-price="24000">
+              <span class="cake-icon">🍰</span>
+              <strong>26cm</strong><br>
+              30 porciones<br>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡24,000</span>
+            </div>
+          </div>
+        </div>
+        <!-- SABORES DE MASA PARA TORTAS FRÍAS -->
+        <div class="form-group">
+          <label for="tf-masa">Sabor de la Masa</label>
+          <select id="tf-masa" name="tf-masa">
+            <option value="">Selecciona un sabor</option>
+            <option value="vainilla" data-price="0">Vainilla</option>
+            <option value="chocolate" data-price="0">Chocolate</option>
+          </select>
+        </div>
+        <!-- RELLENOS PARA TORTAS FRÍAS -->
+        <div class="form-group">
+          <label for="tf-relleno">Relleno</label>
+          <select id="tf-relleno" name="tf-relleno">
+            <option value="">Selecciona un relleno</option>
+            <option value="choco-snickers" data-price="0">Choco Snickers</option>
+            <option value="melocoton" data-price="0">Melocotón</option>
+            <option value="fresa" data-price="0">Fresa</option>
+          </select>
+        </div>
+        <!-- INFORMACIÓN DEL CLIENTE PARA TORTAS FRÍAS -->
+        <div class="form-group">
+          <label for="tf-nombre">Tu Nombre <span class="required">*</span></label>
+          <input type="text" id="tf-nombre" name="tf-nombre" placeholder="Escribe tu nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label for="tf-fecha-retiro">Fecha de Retiro <span class="required">*</span></label>
+          <input type="date" id="tf-fecha-retiro" name="tf-fecha-retiro" required>
+        </div>
+        <div class="form-group">
+          <label for="tf-hora-retiro">Hora de Retiro <span class="required">*</span></label>
+          <select id="tf-hora-retiro" name="tf-hora-retiro" required>
+               <option value="">Selecciona la hora</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="20:00">8:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tf-comentarios">Detalles especiales de la torta, fecha y hora del retiro</label>
+          <textarea id="tf-comentarios" name="tf-comentarios" rows="4" placeholder="Describe el sabor deseado, colores preferidos, ocasión especial, o cualquier detalle que quieras agregar a tu torta fría..."></textarea>
+        </div>
+        <div class="info-text">
+          <strong>📸 ¡No olvides!</strong> Enviar por WhatsApp una imagen de referencia de la torta que deseas, junto con cualquier información adicional que consideres importante.
+        </div>
+        <div class="total-section">
+          <div class="total-price">₡<span id="tf-total-price">0</span></div>
+          <p>Precio Total de tu Torta Fría Personalizada</p>
+          <div class="price-breakdown">
+            <div id="tf-price-details"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="generarCotizacionTortasFrias()">
+          🎉 Ver Resumen de Cotización
+        </button>
+        <button type="button" class="btn whatsapp-btn" onclick="enviarWhatsAppTortasFrias()" id="tf-whatsapp-btn" style="display: none;">
+          📱 Enviar Cotización por WhatsApp
+        </button>
+      </form>
+      <div id="tf-summary" class="summary" style="display: none;">
+        <h3>📋 Resumen de tu Pedido Personalizado</h3>
+        <div id="tf-summary-content"></div>
+      </div>
+    </div><!-- FIN DE tortas-frias-content -->
+    <!-- CONTENIDO DEL FORMULARIO DE CUPCAKES -->
+    <div class="form-content" id="cupcakes-content">
+      <div class="info-text">
+        Personaliza tus cupcakes y envía tu cotización directo a WhatsApp
+      </div>
+      <form id="cupcakes-form">
+        <!-- SABORES DE MASA PARA CUPCAKES -->
+        <div class="form-group">
+          <label for="cupcakes-masa">Sabor de la Masa</label>
+          <select id="cupcakes-masa" name="cupcakes-masa">
+            <option value="">Selecciona un sabor</option>
+            <option value="vainilla" data-price="0">Vainilla</option>
+            <option value="chocolate" data-price="0">Chocolate</option>
+          </select>
+        </div>
+        <!-- RELLENOS PARA CUPCAKES -->
+        <div class="form-group">
+          <label for="cupcakes-relleno">Relleno</label>
+          <select id="cupcakes-relleno" name="cupcakes-relleno">
+            <option value="">Selecciona un relleno</option>
+            <option value="dulce-leche" data-price="700">Dulce de Leche</option>
+            <option value="brigadeiro" data-price="700">Brigadeiro Blanco</option>
+            <option value="red-velvet" data-price="900">Red Velvet (+₡200)</option>
+          </select>
+        </div>
+        <!-- CANTIDAD DE CUPCAKES -->
+        <div class="form-group">
+          <label for="cupcakes-cantidad">Cantidad</label>
+          <input type="number" id="cupcakes-cantidad" name="cupcakes-cantidad" min="1" max="100" value="1" maxlength="3" required>
+        </div>
+        <!-- INFORMACIÓN DEL CLIENTE PARA CUPCAKES -->
+        <div class="form-group">
+          <label for="cupcakes-nombre">Tu Nombre <span class="required">*</span></label>
+          <input type="text" id="cupcakes-nombre" name="cupcakes-nombre" placeholder="Escribe tu nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label for="cupcakes-fecha-retiro">Fecha de Retiro <span class="required">*</span></label>
+          <input type="date" id="cupcakes-fecha-retiro" name="cupcakes-fecha-retiro" required>
+        </div>
+        <div class="form-group">
+          <label for="cupcakes-hora-retiro">Hora de Retiro <span class="required">*</span></label>
+          <select id="cupcakes-hora-retiro" name="cupcakes-hora-retiro" required>
+               <option value="">Selecciona la hora</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="20:00">8:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cupcakes-comentarios">Detalles especiales de los cupcakes, fecha y hora del retiro</label>
+          <textarea id="cupcakes-comentarios" name="cupcakes-comentarios" rows="4" placeholder="Describe el sabor deseado, colores preferidos, ocasión especial, o cualquier detalle que quieras agregar a tus cupcakes..."></textarea>
+        </div>
+        <div class="info-text">
+          <strong>📸 ¡No olvides!</strong> Enviar por WhatsApp una imagen de referencia de los cupcakes que deseas, junto con cualquier información adicional que consideres importante.
+        </div>
+        <div class="total-section">
+          <div class="total-price">₡<span id="cupcakes-total-price">0</span></div>
+          <p>Precio Total de tus Cupcakes Personalizados</p>
+          <div class="price-breakdown">
+            <div id="cupcakes-price-details"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="generarCotizacionCupcakes()">
+          🎉 Ver Resumen de Cotización
+        </button>
+        <button type="button" class="btn whatsapp-btn" onclick="enviarWhatsAppCupcakes()" id="cupcakes-whatsapp-btn" style="display: none;">
+          📱 Enviar Cotización por WhatsApp
+        </button>
+      </form>
+      <div id="cupcakes-summary" class="summary" style="display: none;">
+        <h3>📋 Resumen de tu Pedido Personalizado</h3>
+        <div id="cupcakes-summary-content"></div>
+      </div>
+    </div><!-- FIN DE cupcakes-content -->
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <p>✨ Dulce Encanto - Repostería Artesanal ✨</p>
+
+      <div class="social-links">
+        <a href="https://facebook.com/dulceencantoatenas?mibextid=wwXIfr&rdid=4zWSGYG9D4EuRn6l&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18nXDCBLC5%2F%3Fmibextid%3DwwXIfr%26ref%3D1" target="_blank">
+          📘 Facebook
+        </a>
+
+        <a href="https://instagram.com/dulceencantoatenas?igsh=enlhMjRubDI5aXJv&utm_source=qr" target="_blank">
+          📸 Instagram
+        </a>
+      </div>
+
+      <p class="footer-copy">
+        © 2026 Dulce Encanto. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>
