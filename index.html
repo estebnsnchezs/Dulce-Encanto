@@ -33,6 +33,11 @@
           <strong>CupCakes</strong>
           <p style="margin-top: 8px; font-size: 0.9rem;">Individuales y<br>personalizados</p>
         </div>
+        <div class="menu-option" data-product="cookies">
+          <span class="menu-icon">🍪</span>
+          <strong>Galletas</strong>
+          <p style="margin-top: 8px; font-size: 0.9rem;">Deliciosas, decoradas y<br>personalizadas</p>
+        </div>
       </div>
 
       <!-- CONTENIDO DEL FORMULARIO DE PASTELES -->
@@ -45,29 +50,29 @@
           <div class="form-group">
             <label>Tamaño del Pastel <span class="required">*</span></label>
             <div class="size-options">
-              <div class="size-option" data-size="16cm" data-price="15000">
+              <div class="size-option" data-size="16cm" data-price="18000">
                 <span class="cake-icon">🎂</span>
                 <strong>16cm</strong><br>
                 8 a 10 porciones<br>
-                <span style="font-size: 1.1rem; font-weight: bold;">₡15,000</span>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡18,000</span>
               </div>
-              <div class="size-option" data-size="18cm" data-price="18000">
+              <div class="size-option" data-size="18cm" data-price="20000">
                 <span class="cake-icon">🎂</span>
                 <strong>18cm</strong><br>
                 15 porciones<br>
-                <span style="font-size: 1.1rem; font-weight: bold;">₡18,000</span>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡20,000</span>
               </div>
-              <div class="size-option" data-size="22cm" data-price="20000">
+              <div class="size-option" data-size="22cm" data-price="24000">
                 <span class="cake-icon">🎂</span>
                 <strong>22cm</strong><br>
                 24 porciones<br>
-                <span style="font-size: 1.1rem; font-weight: bold;">₡20,000</span>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡24,000</span>
               </div>
-              <div class="size-option" data-size="26cm" data-price="24000">
+              <div class="size-option" data-size="26cm" data-price="26000">
                 <span class="cake-icon">🎂</span>
                 <strong>26cm</strong><br>
                 30 porciones<br>
-                <span style="font-size: 1.1rem; font-weight: bold;">₡24,000</span>
+                <span style="font-size: 1.1rem; font-weight: bold;">₡26,000</span>
               </div>
             </div>
           </div>
@@ -108,6 +113,7 @@
               <option value="merengue-italiano" data-price="0">Merengue Italiano</option>
               <option value="merengue-italiano" data-price="0">Buttercream</option>
               <option value="betun-helado" data-price="0">Betún Helado</option>
+              <option value="betun-helado" data-price="2000">Chocolate (+₡2,000)</option>
               <option value="ganache-chocolate" data-price="4000">Ganache de Chocolate (+₡4,000)</option>
             </select>
           </div>
@@ -220,29 +226,29 @@
         <div class="form-group">
           <label>Tamaño de la Torta Fría <span class="required">*</span></label>
           <div class="size-options" id="tortas-frias-sizes">
-            <div class="size-option" data-size="16cm" data-price="15000">
+            <div class="size-option" data-size="16cm" data-price="18000">
               <span class="cake-icon">🍰</span>
               <strong>16cm</strong><br>
               8 a 10 porciones<br>
-              <span style="font-size: 1.1rem; font-weight: bold;">₡15,000</span>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡18,000</span>
             </div>
-            <div class="size-option" data-size="18cm" data-price="18000">
+            <div class="size-option" data-size="18cm" data-price="20000">
               <span class="cake-icon">🍰</span>
               <strong>18cm</strong><br>
               15 porciones<br>
-              <span style="font-size: 1.1rem; font-weight: bold;">₡18,000</span>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡20,000</span>
             </div>
-            <div class="size-option" data-size="22cm" data-price="20000">
+            <div class="size-option" data-size="22cm" data-price="24000">
               <span class="cake-icon">🍰</span>
               <strong>22cm</strong><br>
               24 porciones<br>
-              <span style="font-size: 1.1rem; font-weight: bold;">₡20,000</span>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡24,000</span>
             </div>
-            <div class="size-option" data-size="26cm" data-price="24000">
+            <div class="size-option" data-size="26cm" data-price="26000">
               <span class="cake-icon">🍰</span>
               <strong>26cm</strong><br>
               30 porciones<br>
-              <span style="font-size: 1.1rem; font-weight: bold;">₡24,000</span>
+              <span style="font-size: 1.1rem; font-weight: bold;">₡26,000</span>
             </div>
           </div>
         </div>
@@ -277,7 +283,7 @@
         <div class="form-group">
           <label for="tf-hora-retiro">Hora de Retiro <span class="required">*</span></label>
           <select id="tf-hora-retiro" name="tf-hora-retiro" required>
-               <option value="">Selecciona la hora</option>
+              <option value="">Selecciona la hora</option>
               <option value="09:00">09:00 AM</option>
               <option value="10:00">10:00 AM</option>
               <option value="11:00">11:00 AM</option>
@@ -338,9 +344,10 @@
           <label for="cupcakes-relleno">Relleno</label>
           <select id="cupcakes-relleno" name="cupcakes-relleno">
             <option value="">Selecciona un relleno</option>
-            <option value="dulce-leche" data-price="700">Dulce de Leche</option>
-            <option value="brigadeiro" data-price="700">Brigadeiro Blanco</option>
-            <option value="red-velvet" data-price="900">Red Velvet (+₡200)</option>
+            <option value="dulce-leche" data-price="900">Dulce de Leche</option>
+            <option value="brigadeiro" data-price="900">Brigadeiro Blanco</option>
+            <option value="red-velvet" data-price="1100">Red Velvet (+₡200)</option>
+            <option value="dulce-leche" data-price="900">Sin Relleno</option>
           </select>
         </div>
         <!-- CANTIDAD DE CUPCAKES -->
@@ -401,6 +408,79 @@
         <div id="cupcakes-summary-content"></div>
       </div>
     </div><!-- FIN DE cupcakes-content -->
+    <!-- CONTENIDO DEL FORMULARIO DE COOKIES -->
+    <div class="form-content" id="cookies-content">
+      <div class="info-text">
+        Personaliza tus galletas decoradas y envía tu cotización directo a WhatsApp
+      </div>
+      <form id="cupcakes-form">
+        <!-- TAMAÑOS PARA COOKIES -->
+        <div class="form-group">
+          <label for="cookies-tamano">Relleno</label>
+          <select id="cookies-tamano" name="cookies-tamano">
+            <option value="">Selecciona el tamaño</option>
+            <option value="mediana" data-price="1300">De 8 cm a 10 cm</option>
+            <option value="grande" data-price="1500">Más de 11 cm</option>
+          </select>
+        </div>
+        <!-- CANTIDAD DE COOKIES -->
+        <div class="form-group">
+          <label for="cookies-cantidad">Cantidad</label>
+          <input type="number" id="cookies-cantidad" name="cookies-cantidad" min="1" max="100" value="1" maxlength="3" required>
+        </div>
+        <!-- INFORMACIÓN DEL CLIENTE PARA CUPCAKES -->
+        <div class="form-group">
+          <label for="cookies-nombre">Tu Nombre <span class="required">*</span></label>
+          <input type="text" id="cookies-nombre" name="cookies-nombre" placeholder="Escribe tu nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label for="cookies-fecha-retiro">Fecha de Retiro <span class="required">*</span></label>
+          <input type="date" id="cookies-fecha-retiro" name="cookies-fecha-retiro" required>
+        </div>
+        <div class="form-group">
+          <label for="cookies-hora-retiro">Hora de Retiro <span class="required">*</span></label>
+          <select id="cookies-hora-retiro" name="cookies-hora-retiro" required>
+              <option value="">Selecciona la hora</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="20:00">8:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cookies-comentarios">Detalles especiales de las galletas, fecha y hora del retiro</label>
+          <textarea id="cookies-comentarios" name="cookies-comentarios" rows="4" placeholder="Describe colores preferidos, ocasión especial, o cualquier detalle que quieras agregar a tus galletas..."></textarea>
+        </div>
+        <div class="info-text">
+          <strong>📸 ¡No olvides!</strong> Enviar por WhatsApp una imagen de referencia de las galletas que deseas, junto con cualquier información adicional que consideres importante.
+        </div>
+        <div class="total-section">
+          <div class="total-price">₡<span id="cookies-total-price">0</span></div>
+          <p>Precio Total de tus Galletas Personalizados</p>
+          <div class="price-breakdown">
+            <div id="cookies-price-details"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="generarCotizacionCookies()">
+          🎉 Ver Resumen de Cotización
+        </button>
+        <button type="button" class="btn whatsapp-btn" onclick="enviarWhatsAppCookies()" id="cookies-whatsapp-btn" style="display: none;">
+          📱 Enviar Cotización por WhatsApp
+        </button>
+      </form>
+      <div id="cookies-summary" class="summary" style="display: none;">
+        <h3>📋 Resumen de tu Pedido Personalizado</h3>
+        <div id="cookies-summary-content"></div>
+      </div>
+    </div><!-- FIN DE cookies-content -->
   </div>
   <footer class="footer">
     <div class="footer-content">
