@@ -451,9 +451,7 @@ function fechaNoDisponible(fecha) {
   const d = new Date(fecha + "T00:00:00");
   const diaSemana = d.getDay();
   const vacacionesJulio = fecha >= "2026-07-02" && fecha <= "2026-07-12";
-  return (
-    diaSemana === 1 || fechasBloqueadas.includes(fecha) || vacacionesAgosto
-  );
+  return diaSemana === 1 || fechasBloqueadas.includes(fecha) || vacacionesJulio;
 }
 fechaRetiro.addEventListener("change", function () {
   // if (fechaNoDisponible(this.value)) {
@@ -614,7 +612,7 @@ function generarCotizacionCupcakes() {
     )}</p>`;
   }
 
-  const comentarios = document.getElementById("comentarios").value;
+  const comentarios = document.getElementById("cupcakes-comentarios").value;
   if (comentarios.trim()) {
     resumen += `<p><strong>💬 Comentarios especiales:</strong> ${comentarios}</p>`;
   }
@@ -1017,6 +1015,25 @@ document.getElementById("cookies-cantidad").addEventListener("input", calculateT
 
 // Inicializar calculadora de Cookies
 calculateTotalCookies();
+
+// Botón flotante de WhatsApp: registrar listener cuando el DOM esté listo
+function registerFloatingWhatsApp() {
+  const floatingWhatsApp = document.getElementById("floating-whatsapp");
+  if (!floatingWhatsApp) return;
+  floatingWhatsApp.addEventListener("click", function (e) {
+    e.preventDefault();
+    const defaultMsg = "Quiero información de los productos de Dulce Encanto";
+    const mensajeCodificado = encodeURIComponent(defaultMsg);
+    const urlWhatsAppFloating = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensajeCodificado}`;
+    window.open(urlWhatsAppFloating, "_blank");
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", registerFloatingWhatsApp);
+} else {
+  registerFloatingWhatsApp();
+}
 
 function enviarWhatsAppTortasFrias() {
   const total = document.getElementById("tf-total-price").textContent;
