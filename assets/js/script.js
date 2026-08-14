@@ -451,9 +451,7 @@ function fechaNoDisponible(fecha) {
   const d = new Date(fecha + "T00:00:00");
   const diaSemana = d.getDay();
   const vacacionesJulio = fecha >= "2026-07-02" && fecha <= "2026-07-12";
-  return (
-    diaSemana === 1 || fechasBloqueadas.includes(fecha) || vacacionesAgosto
-  );
+  return diaSemana === 1 || fechasBloqueadas.includes(fecha) || vacacionesJulio;
 }
 fechaRetiro.addEventListener("change", function () {
   // if (fechaNoDisponible(this.value)) {
@@ -614,7 +612,7 @@ function generarCotizacionCupcakes() {
     )}</p>`;
   }
 
-  const comentarios = document.getElementById("comentarios").value;
+  const comentarios = document.getElementById("cupcakes-comentarios").value;
   if (comentarios.trim()) {
     resumen += `<p><strong>💬 Comentarios especiales:</strong> ${comentarios}</p>`;
   }
@@ -859,6 +857,182 @@ function enviarWhatsAppCupcakes() {
 
   // Abrir WhatsApp
   window.open(urlWhatsApp, "_blank");
+}
+
+// ============= VARIABLES Y FUNCIONES PARA COOKIES (GALLETAS) =============
+function calculateTotalCookies() {
+  let total = 0;
+  let details = [];
+
+  const tamano = document.getElementById("cookies-tamano");
+  const cantidad = parseInt(document.getElementById("cookies-cantidad").value) || 1;
+
+  if (tamano && tamano.value) {
+    const precioTamano = parseInt(tamano.selectedOptions[0].dataset.price || 0);
+    total += precioTamano * cantidad;
+    details.push({
+      name: `${tamano.selectedOptions[0].text} (x${cantidad})`,
+      price: precioTamano * cantidad,
+    });
+  }
+
+  // Actualizar el precio total en la pantalla
+  const totalEl = document.getElementById("cookies-total-price");
+  if (totalEl) totalEl.textContent = total.toLocaleString();
+
+  // Mostrar desglose
+  const priceDetails = document.getElementById("cookies-price-details");
+  if (priceDetails) {
+    priceDetails.innerHTML = "";
+    details.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "price-item";
+      div.innerHTML = `<span>${item.name}</span><span>₡${item.price.toLocaleString()}</span>`;
+      priceDetails.appendChild(div);
+    });
+
+    if (details.length > 0) {
+      const totalDiv = document.createElement("div");
+      totalDiv.className = "price-item";
+      totalDiv.innerHTML = `<span><strong>TOTAL</strong></span><span><strong>₡${total.toLocaleString()}</strong></span>`;
+      priceDetails.appendChild(totalDiv);
+    }
+  }
+}
+
+function generarCotizacionCookies() {
+  const total = document.getElementById("cookies-total-price").textContent;
+  const nombre = document.getElementById("cookies-nombre").value.trim();
+  const fechaRetiro = document.getElementById("cookies-fecha-retiro").value;
+  const horaRetiro = document.getElementById("cookies-hora-retiro").value;
+
+  if (total == "0") {
+    alert("Por favor selecciona al menos el tamaño y la cantidad de galletas para continuar");
+    return;
+  }
+  if (!nombre) {
+    alert("Por favor ingresa tu nombre");
+    return;
+  }
+  if (!fechaRetiro) {
+    alert("Por favor selecciona la fecha de retiro");
+    return;
+  }
+  if (!horaRetiro) {
+    alert("Por favor selecciona la hora de retiro");
+    return;
+  }
+
+  // Generar resumen detallado
+  let resumen = `<div style="background: white; padding: 20px; border-radius: 10px; border: 2px solid #f4c2c2;">`;
+  resumen += `<h4 style="color: #c76b6b; margin-bottom: 15px;">🍪 Tus Galletas Personalizadas - Dulce Encanto</h4>`;
+  resumen += `<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">`;
+  resumen += `<p><strong>👤 Cliente:</strong> ${nombre}</p>`;
+  const fechaObj = new Date(fechaRetiro + "T00:00:00");
+  const fechaFormateada = fechaObj.toLocaleDateString("es-ES", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  resumen += `<p><strong>📅 Fecha de Retiro:</strong> ${fechaFormateada}</p>`;
+  resumen += `<p><strong>🕐 Hora de Retiro:</strong> ${document.getElementById("cookies-hora-retiro").selectedOptions[0].text}</p>`;
+  resumen += `</div>`;
+
+  const tamano = document.getElementById("cookies-tamano");
+  const cantidad = parseInt(document.getElementById("cookies-cantidad").value) || 1;
+  if (tamano && tamano.value) {
+    const precioTamano = parseInt(tamano.selectedOptions[0].dataset.price || 0);
+    resumen += `<p><strong>📏 Tamaño:</strong> ${tamano.selectedOptions[0].text} (x${cantidad}) - ₡${(precioTamano * cantidad).toLocaleString()}</p>`;
+  }
+
+  const comentarios = document.getElementById("cookies-comentarios").value;
+  if (comentarios.trim()) {
+    resumen += `<p><strong>💬 Comentarios especiales:</strong> ${comentarios}</p>`;
+  }
+
+  resumen += `<div style="background: #FFB6C1; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-top: 20px;">`;
+  resumen += `<h3>💰 PRECIO TOTAL: ₡${total}</h3>`;
+  resumen += `</div>`;
+  resumen += `</div>`;
+
+  document.getElementById("cookies-summary-content").innerHTML = resumen;
+  document.getElementById("cookies-summary").style.display = "block";
+  document.getElementById("cookies-whatsapp-btn").style.display = "block";
+
+  // Scroll hacia el resumen suavemente
+  document.getElementById("cookies-summary").scrollIntoView({
+    behavior: "smooth",
+  });
+}
+
+function enviarWhatsAppCookies() {
+  const total = document.getElementById("cookies-total-price").textContent;
+  const nombre = document.getElementById("cookies-nombre").value.trim();
+  const fechaRetiro = document.getElementById("cookies-fecha-retiro").value;
+  const horaRetiro = document.getElementById("cookies-hora-retiro").value;
+
+  if (total == "0" || !nombre || !fechaRetiro || !horaRetiro) {
+    alert("Por favor completa todos los datos requeridos antes de enviar");
+    return;
+  }
+
+  let mensaje = "🍪 *COTIZACIÓN - GALLETAS - Dulce Encanto* 🍪\n\n";
+  mensaje += "👋 ¡Hola! Me interesa hacer un pedido de galletas:\n\n";
+  mensaje += `👤 *Cliente:* ${nombre}\n`;
+  const fechaObj = new Date(fechaRetiro + "T00:00:00");
+  const fechaFormateada = fechaObj.toLocaleDateString("es-ES", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  mensaje += `📅 *Fecha de Retiro:* ${fechaFormateada}\n`;
+  mensaje += `🕐 *Hora de Retiro:* ${document.getElementById("cookies-hora-retiro").selectedOptions[0].text}\n\n`;
+
+  mensaje += "🍪 *DETALLES DE LAS GALLETAS:*\n";
+  const tamano = document.getElementById("cookies-tamano");
+  const cantidad = document.getElementById("cookies-cantidad").value;
+  if (tamano && tamano.value) {
+    mensaje += `📏 *Tamaño:* ${tamano.selectedOptions[0].text} (x${cantidad})\n`;
+  }
+  const comentarios = document.getElementById("cookies-comentarios").value;
+  if (comentarios.trim()) {
+    mensaje += `\n💬 *Detalles especiales:*\n${comentarios}\n`;
+  }
+
+  mensaje += `\n💰 *PRECIO TOTAL: ₡${total}*\n\n`;
+  mensaje += "¡Gracias por elegir Dulce Encanto! 🏠✨";
+
+  const mensajeCodificado = encodeURIComponent(mensaje);
+  const urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensajeCodificado}`;
+  window.open(urlWhatsApp, "_blank");
+}
+
+// Event listeners para recalcular automáticamente Cookies
+document.getElementById("cookies-tamano").addEventListener("change", calculateTotalCookies);
+document.getElementById("cookies-cantidad").addEventListener("input", calculateTotalCookies);
+
+// Inicializar calculadora de Cookies
+calculateTotalCookies();
+
+// Botón flotante de WhatsApp: registrar listener cuando el DOM esté listo
+function registerFloatingWhatsApp() {
+  const floatingWhatsApp = document.getElementById("floating-whatsapp");
+  if (!floatingWhatsApp) return;
+  floatingWhatsApp.addEventListener("click", function (e) {
+    e.preventDefault();
+    const defaultMsg = "Quiero información de los productos de Dulce Encanto";
+    const mensajeCodificado = encodeURIComponent(defaultMsg);
+    const urlWhatsAppFloating = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensajeCodificado}`;
+    window.open(urlWhatsAppFloating, "_blank");
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", registerFloatingWhatsApp);
+} else {
+  registerFloatingWhatsApp();
 }
 
 function enviarWhatsAppTortasFrias() {
